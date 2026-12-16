@@ -11,9 +11,22 @@
     future extreme weather events. But a collection of case studies gives little indication of how often a certain pattern has developed, or what its climatological 
     probability might be. An organized catalog, or atlas, of historical weather patterns does not seem to exist, other than the chronological record in datasets like the NCAR Reanalysis.
     This project will set out to propose a possible catalog of weather patterns, and look into some possible uses for such a weather pattern catalog.</h4>
-    <h4>My proposal is to use a partial implementation of Self-Organized Maps, intoduced by Teuvo Kohonen in the late 1980s.  Using the idea that a weather map can be represented as an 
-    array of grid points across a selected domain, the arrays in a training dataset can be compared to a neural network of arrays, whose size is equal to the number 
-    of grid points in the domain.</h4> 
+    
+    <h4>My proposal is to use a partial implementation of Self-Organized Maps(SOM), intoduced by Teuvo Kohonen in the late 1980s. Self-Organized Maps are a form of Neural Netork analysis where the 
+    training of the network is unsupervised. By representing weather data as an array of grid points across a selected domain, the arrays in a "training" dataset can be compared to a grid of 
+    arrays that act as a neural network or the Self-Organized Map.</h4> 
+    
+    <h4>Initially I thought that the number of nodes in the neural network had to be equal to the number of grid points in the domain of the weather data array, and I developed python scripts
+    that would generate large SOMs. For example, to analyze geopotential height fields and isotach fields, I had settled on a domain covering the northeast Pacifiic and North America which was 
+    a 23-by-45 grid, or 1035 points. Therefore the SOMs contained 1035 nodes. Although I liked the results I achieved with these python scripts, I was unsure of the details of the SOMs that I was
+    generating. SOM literature that I ran across used terms like learning rate, learning rate decay, learning radius and distance function. I knew that my python algorithms were incorporating 
+    these ideas, but was unsure if the algorithms were "tuned" to standards that were used in other published papers I had run across. </h4> 
+
+    <h4>Eventually I found a web site that posted the python code for a simple SOM algortihm. <a href = "https://stackabuse.com/self-organizing-maps-theory-and-implementation-in-python-with-numpy/"> The
+    code on this web site was written to take a training dataset of 3000 random colored pixels, defined by their red, green and blue characteristics, and cluster them into a 10-by-10 SOM grid. Starting
+    with the python code on that page, I modified the the algorithm to handle weather data in the form of 1-by-1035 arrays. Also from that web page I found that the proper number of nodes in a 
+    SOM neural network should approximately be the square root of four times the number of training data patterns. So, if you have 1000 training data patterns, the number of SOM nodes would be the 
+    square root of 4000, which is 63.24, or 64 nodes. Likewise, 1500 training data patterns would have a SOM of about 78 nodes, and 2000 training data patterns would result in a 90 node SOM.</h4> 
     
     <h4>A simplified example can show how the training of a Self-Organized Map works. Start with a 5-by-5 pattern(array) and a neural network of 25 arrays, initialized with values of zero.</h4>
 
