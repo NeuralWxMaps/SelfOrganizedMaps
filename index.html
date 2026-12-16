@@ -22,11 +22,12 @@
     generating. SOM literature that I ran across used terms like learning rate, learning rate decay, learning radius and distance function. I knew that my python algorithms were incorporating 
     these ideas, but was unsure if the algorithms were "tuned" to standards that were used in other published papers I had run across. </h4> 
 
-    <h4>Eventually I found a web site that posted the python code for a simple SOM algortihm. <a href = "https://stackabuse.com/self-organizing-maps-theory-and-implementation-in-python-with-numpy/"> The
-    code on this web site was written to take a training dataset of 3000 random colored pixels, defined by their red, green and blue characteristics, and cluster them into a 10-by-10 SOM grid. Starting
-    with the python code on that page, I modified the the algorithm to handle weather data in the form of 1-by-1035 arrays. Also from that web page I found that the proper number of nodes in a 
-    SOM neural network should approximately be the square root of four times the number of training data patterns. So, if you have 1000 training data patterns, the number of SOM nodes would be the 
-    square root of 4000, which is 63.24, or 64 nodes. Likewise, 1500 training data patterns would have a SOM of about 78 nodes, and 2000 training data patterns would result in a 90 node SOM.</h4> 
+    <h4>Eventually I found a web site that posted the python code for a simple SOM algortihm. 
+      <a href = "https://stackabuse.com/self-organizing-maps-theory-and-implementation-in-python-with-numpy/">Simple SOM Python code</a> The code on this web site was written to take a training 
+    dataset of 3000 random colored pixels, defined by their red, green and blue characteristics, and cluster them into a 10-by-10 SOM grid. Starting with the python code on that page, I modified 
+    the algorithm to handle weather data in the form of 1-by-1035 arrays. Also from that web page, I found that the proper number of nodes in a SOM neural network should approximately be the 
+    square root of four times the number of training data patterns. So, if you have 1000 training data patterns, the number of SOM nodes would be the square root of 4000, which is 63.24, or 
+    64 nodes. Likewise, 1500 training data patterns would have a SOM of about 78 nodes, and 2000 training data patterns would result in a 90 node SOM.</h4> 
     
     <h4>A simplified example can show how the training of a Self-Organized Map works. Start with a 5-by-5 pattern(array) and a neural network of 25 arrays, initialized with values of zero.</h4>
 
