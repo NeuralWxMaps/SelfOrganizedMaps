@@ -2,7 +2,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-      <h1>Self-Organized Maps</h1>
+      <h1><Center>Self-Organized Maps</Center></h1>
   </head>
   <body>
     <h4>Meteorologists have long recognized that similar weather patterns can produce similar types of weather on a regional scale, especially during more significant weather events. 
@@ -22,29 +22,30 @@
     generating. SOM literature that I ran across used terms like learning rate, learning rate decay, learning radius and distance function. I knew that my python algorithms were incorporating 
     these ideas, but was unsure if the algorithms were "tuned" to standards that were used in other published papers I had run across. </h4> 
 
-    <h4>Eventually I found a web site that posted the python code for a simple SOM algortihm. 
+    <h4>Eventually I found a web site that posted the python code for a simple SOM algorithm. 
       <a href = "https://stackabuse.com/self-organizing-maps-theory-and-implementation-in-python-with-numpy/">Simple SOM Python code</a> The code on this web site was written to take a training 
     dataset of 3000 random colored pixels, defined by their red, green and blue characteristics, and cluster them into a 10-by-10 SOM grid. Starting with the python code on that page, I modified 
     the algorithm to handle weather data in the form of 1-by-1035 arrays. Also from that web page, I found that the proper number of nodes in a SOM neural network should approximately be the 
     square root of four times the number of training data patterns. So, if you have 1000 training data patterns, the number of SOM nodes would be the square root of 4000, which is 63.24, or 
     64 nodes. Likewise, 1500 training data patterns would have a SOM of about 78 nodes, and 2000 training data patterns would result in a 90 node SOM.</h4> 
     
-    <h4>A simplified example can show how the training of a Self-Organized Map works. Start with a 5-by-5 pattern(array) and a neural network of 25 arrays, initialized with values of zero.</h4>
+    <h4>Here is a simplified example showing the initial steps in training a Self-Organized Map neural network. Start with a 5-by-5 training array (array on left) and a neural network of 25 SOM nodes, 
+    initialized with values of zero.</h4>
 
 <table border="0" cellpadding="0" cellspacing="0"> 
     <td><img src="./Images/FirstPttn.png" width="200"></td>
     <td><img src="./Images/InitialNeuralNet.png" width="800"></td>
 </table>    
 
-    <h4>Calculate the sum of differences squared between training array and the arrays of each node of the neural network, looking for the node that has the lowest value. The node in the neural
-    network with the lowest value will be chosen as the winning node. In this case, all of the differences are equal, so node 0 is chosen as the winning node.</h4>
+    <h4>Step 2: Calculate the sum of differences squared between the training array and the arrays of each node of the neural network, looking for the node that has the lowest value. The node in the neural
+    network with the lowest value will be chosen as the "winning" node. In this case, all of the differences are equal, so node 0 is chosen as the winning node.</h4>
 
 <table border="0" cellpadding="0" cellspacing="0"> 
     <td><img src="./Images/FirstPttn.png" width="200"></td>
     <td><img src="./Images/FirstPttnDiffs.png" width="800"></td>
 </table>
 
-    <h4>Next, the winning node of the neural network and its adjacent neighbors are adjusted toward the training pattern according to some simple rules. In this example, the winning node is
+    <h4>Step 3: The winning node of the neural network and its adjacent neighbors are adjusted toward the training array according to some simple rules. In this example, the winning node is
     adjusted half way toward the training array. The directly adjacent nodes are adjusted one-quarter of the way toward the training array, and the diagonally adjacent node is adjusted
     one-eighth of the way toward the training array. The adjusted network becomes the neural network that will be used in the next iteration of the algorithm.</h4>
 
@@ -55,7 +56,8 @@
     <td><img src="./Images/SOMafter1stPttn.png" width="800"></td>
 </table>
     
-    <h4>For the next iteration, calculate differences between a new pattern and each of the nodes in the neural network, select the winning node, and then adjust the network based on the rules.</h4>
+    <h4>For the next iteration, calculate differences between a new pattern (array on left) and each of the nodes in the neural network; select the winning node; and then adjust the neural network (SOM) based 
+    on the rules.</h4>
 
 <table border="0" cellpadding="0" cellspacing="0"> 
     <td><img src="./Images/SecondPttn.png" width="200"></td>
@@ -75,7 +77,14 @@
 
     <h4>As more patterns are cycled through the algorithm, more and more nodes in the self-organized map will be defined, and unique patterns will emerge. Since only neighboring nodes are
     affected on successive iterations, much of the neural network remains unchanged each time, while local adjustments are applied.</h4>
-<hr>    
+<hr>  
+    <h2><center>Self-Organized Map Output Derived From Personally Developed Python Code</center></h2>
+    <h4>The following data comes from the months and years it took to code an SOM algorithm on my own and to process all of the training data that I accumulated.  I am confident
+    that the data is robust, but am not sure how comparable the output is to results that would be obtained if the same data were processed using the more standardized SOM algorithms that
+    are available. For one thing, my SOMs contain between four and 10 times more nodes than the underlying training data supports. These overly large neural networks are unwieldy to display
+    and consume much more disk space than is necessary. I am leaving the data here for comparison purposes that may arise later in the project, and as a placeholder, as it will take time to
+    re-process all of the training data through the Simple SOM python code that I have recently developed. I hope you enjoy looking through data that has been collected and displayed so far.</h4>
+
     <h4>Using the 2.5 degree by 2.5 degree dataset in the NCAR Reanalysis, I chose a domain covering the northeast Pacific Ocean and almost all of North America.
     This domain was a 23-by-45 grid, meaning that the Self-Organized Map, or Neural Network, would have 1035 points, or solenoids.</h4>
 
