@@ -90,10 +90,25 @@
     <td><img src="./ObsvdWrnUSpcpn2026/Obsvd120106z.png" width="500"></td>
     <td><img src="./ObsvdErnUSpcpn2026/Obsvd120106z.png" width="500"></td>
 </table>
+
+    <h4>This precipitation dataset is also being used in my Antecedent Precipitation Index project which can be viewed here: 
+      <a href = "https://neuralwxmaps.github.io/AntPcpnIndex/index.html"> Antecedent Preciitation Index page </a>
       
-    <h4>As of late December 2026, the western U.S. dataset contains 62 months of data and the eastern U.S. dataset has 
-    21 months of data. With about 120 six hour time periods in each month, the western U.S. dataset has around 7440 patterns. Using the "square root of four times" rule ould imply a SOM 
-    neural network of around 172 nodes. So, I set about processing the western U.S. data, one time period at a time, watching how the neural network evolved. </h4>
+    <h4>As of late December 2026, the western U.S. dataset contains 62 months of data and the eastern U.S. dataset has 21 months of data. With about 120 six hour time periods in each month, 
+    the western U.S. dataset has around 7440 patterns. Using the "square root of four times" rule would imply a SOM neural network of around 172 nodes. So, I set about processing the western 
+    U.S. data, one time period at a time, watching how the neural network evolved. After processing about 18 months of data the neural network was beginning to fill up, so I decided to expand
+    the neural network up to 320 nodes. As more data has been processed, the neural network has filled again, but the network will not be expanded anymore. After processing 36 months of western
+    U.S. data, I have taken a pause on that dataset and moved over to the eastern U.S. dataset to see how that SOM neural network evolves. Processing of both datasets will continue, but in order
+    to begin demonstrating features of SOM analysis on this page, I will begin posting recently observed data along with the corresponding neural network node. The western U.S. SOM is much more 
+    trained than the eastern U.S. SOM, so the pattern matching should be better in the west than in the east. </h4>
+
+<table border="0" cellpadding="0" cellspacing="0"> 
+    <td><img src="./ObsvdWrnUSpcpn2026/Obsvd120106z.png" width="400"></td>
+    <td><img src="./WrnUSpcpnSOM/SimpleSOMpcpnWrn_xxx.png" width="400"></td>
+    <td><img src="./ObsvdErnUSpcpn2026/Obsvd120106z.png" width="400"></td>
+    <td><img src="./ErnUSpcpnSOM/SimpleSOMpcpnErn_xxx.png" width="400"></td>
+</table>
+      
 <hr>
     <h2><center>Self-Organized Map Output Derived From Personally Developed Python Code</center></h2>
     <h4>The following data comes from the months and years it took to code an SOM algorithm on my own and to process all of the training data that I accumulated.  I am confident
